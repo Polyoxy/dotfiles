@@ -8,7 +8,7 @@ bar_spacing = 1
 
 [input]
 method = portaudio
-source = auto
+source = BlackHole 2ch
 
 [output]
 method = noncurses
