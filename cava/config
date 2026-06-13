@@ -8,26 +8,27 @@ bar_spacing = 1
 
 [input]
 method = portaudio
-source = BlackHole 2ch
+source = auto
 
 [output]
 method = noncurses
 orientation = bottom
 channels = stereo
 mono_option = average
+xaxis = frequency
 
 [color]
-background = '#0a0e27'
-foreground = '#00d9ff'
+background = black
+foreground = cyan
 gradient = 1
-gradient_color_1 = '#5c2d91'
-gradient_color_2 = '#7e57c2'
-gradient_color_3 = '#0d5f3f'
-gradient_color_4 = '#1a8c5f'
-gradient_color_5 = '#2fd566'
-gradient_color_6 = '#00d9ff'
-gradient_color_7 = '#0080ff'
-gradient_color_8 = '#00ffff'
+gradient_color_1 = magenta
+gradient_color_2 = blue
+gradient_color_3 = cyan
+gradient_color_4 = green
+gradient_color_5 = green
+gradient_color_6 = cyan
+gradient_color_7 = blue
+gradient_color_8 = magenta
 
 [smoothing]
 noise_reduction = 85

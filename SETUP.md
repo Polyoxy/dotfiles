@@ -1,36 +1,43 @@
 # Setup Instructions
 
-## macOS Discord Audio Capture
+## Copy Config to ~/.config
 
-Discord audio won't work with cava by default on macOS due to privacy restrictions. Fix:
+```bash
+ln -s ~/dotfiles/cava ~/.config/cava
+```
 
-1. **Install BlackHole** (free, open-source)
-   ```bash
-   brew install blackhole-2ch
-   # Requires reboot after installation
-   ```
+## PC/Discord Audio (Required for System Audio)
 
-2. **Create Multi-Output Device** (macOS Audio MIDI Setup)
-   - Open: Applications → Utilities → Audio MIDI Setup
-   - Click + (bottom left) → Create Multi-Output Device
-   - Name it (e.g., "Speakers + BlackHole")
-   - Enable both: "LG ULTRAGEAR" and "BlackHole 2ch"
-   - Set as default output
+macOS blocks system audio capture by design. To visualize Discord or other PC audio:
 
-3. **Configure Discord**
-   - Settings → Voice & Video
-   - Output Device: "Speakers + BlackHole"
+**Install BlackHole:**
+```bash
+brew install --cask blackhole-2ch
+# Restart your Mac after installation
+```
 
-4. **Verify**
-   ```bash
-   cava
-   # Should show bars when Discord audio plays
-   ```
+**Route Discord through BlackHole:**
+1. Open System Preferences → Sound
+2. Output tab → Select "BlackHole 2ch" 
+3. Discord → Settings → Voice & Video → Output Device: "BlackHole 2ch"
 
-Cava config is already set to use BlackHole as source. After installation, it'll work automatically.
+**Cava will auto-capture from BlackHole** once installed and set as output device.
 
-## Alternative: Use Built-in Mic (Quick Test)
+## Test Without BlackHole
 
-If you want quick testing without BlackHole:
-- Change `source = auto` in cava config to capture mic input
-- Limitations: only captures mic, not system audio
+Currently cava listens to system default input (your mic). To see it working:
+- Speak into mic or tap your desk
+- Run: `cava`
+
+Colors use standard terminal colors (magenta → blue → cyan → green gradient).
+
+## Troubleshooting
+
+**No colors showing?**
+- Try: `echo $TERM`
+- Must be `xterm-256color` or similar
+- Add to ~/.zshrc: `export TERM=xterm-256color`
+
+**No audio bars?**
+- Restart cava after installing BlackHole
+- Verify output device is set to "BlackHole 2ch" in Sound settings
